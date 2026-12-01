@@ -284,6 +284,8 @@ const projects = [
 		time: '35 min',
 		age: 'Ages 7+',
 		icon: '🧺',
+		finishImage: 'assets/woven-paper-basket.png',
+		finishImageAlt: 'A handmade woven paper basket made from folded cardboard and colorful woven paper strips.',
 		summary: 'Weave narrow paper strips around a box frame to make a colorful desk basket.',
 		finish: 'A sturdy woven-paper basket with a flat base and bright crisscross sides.',
 		stepIcons: ['📰', '✂️', '🧶', '🧺'],
@@ -305,6 +307,8 @@ const projects = [
 		time: '25 min',
 		age: 'Ages 6+',
 		icon: '☁️',
+		finishImage: 'assets/yarn-cloud-mobile.png',
+		finishImageAlt: 'A hanging mobile with colorful paper clouds, rainbow shapes, string, and raindrops suspended from a cardboard tube frame.',
 		stepIcons: ['🧵', '📄', '✂️', '🌤️'],
 		tone: 'blue',
 		summary: 'Make fluffy paper and yarn clouds, then hang them from a recycled paper tube.',
@@ -326,6 +330,8 @@ const projects = [
 		time: '15 min',
 		age: 'Ages 6+',
 		icon: '🔖',
+		finishImage: 'assets/patchwork-bookmark.png',
+		finishImageAlt: 'A handmade cardboard bookmark decorated with fabric patches and a colorful yarn tassel.',
 		stepIcons: ['🧶', '📄', '✂️', '📚'],
 		tone: 'pink',
 		summary: 'Glue colorful fabric and paper pieces onto a cardboard strip for a reusable bookmark.',
@@ -347,6 +353,8 @@ const projects = [
 		time: '20 min',
 		age: 'Ages 5+',
 		icon: '🎴',
+		finishImage: 'assets/egg-carton-memory-game.png',
+		finishImageAlt: 'Egg-carton cups arranged on a wooden table, with matching symbol cards hidden inside two open cups.',
 		stepIcons: ['🥚', '🎨', '🎲', '🧠'],
 		tone: 'lilac',
 		summary: 'Make a matching memory game by drawing pairs of symbols on clean egg-carton cups.',
@@ -875,11 +883,18 @@ function openProject(project) {
 
 	const dialogArt = document.getElementById('dialog-art');
 	dialogArt.className = `dialog-art tone-${project.tone}`;
-	dialogArt.replaceChildren(
-		makeElement('span', 'final-art-sticker sticker-one', project.stepIcons[0]),
-		makeElement('span', 'final-art-sticker sticker-two', project.stepIcons[2]),
-		makeElement('span', 'project-emoji', project.icon)
-	);
+	if (project.finishImage) {
+		const artImage = makeElement('img', 'dialog-art-image');
+		artImage.src = project.finishImage;
+		artImage.alt = project.finishImageAlt;
+		dialogArt.replaceChildren(artImage);
+	} else {
+		dialogArt.replaceChildren(
+			makeElement('span', 'final-art-sticker sticker-one', project.stepIcons[0]),
+			makeElement('span', 'final-art-sticker sticker-two', project.stepIcons[2]),
+			makeElement('span', 'project-emoji', project.icon)
+		);
+	}
 
 	const materialsList = document.getElementById('dialog-materials');
 	materialsList.replaceChildren(...project.materials.map(material => {

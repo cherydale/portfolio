@@ -218,6 +218,8 @@ kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 3px; color
 .dialog-close { position: absolute; z-index: 2; top: 13px; right: 13px; display: grid; width: 36px; aspect-ratio: 1; place-items: center; border: 1px solid rgba(28, 41, 36, .18); border-radius: 50%; color: var(--ink); background: var(--surface); font-size: 1.55rem; cursor: pointer; }
 .dialog-art { position: relative; display: grid; height: 190px; place-items: center; overflow: hidden; }
 .dialog-art::after { position: absolute; top: 16px; left: 18px; padding: 5px 9px; border: 1px solid rgba(28, 41, 36, .2); border-radius: 15px; color: var(--ink); background: rgba(255, 254, 249, .88); content: "FINISHED LOOK"; font-size: .59rem; font-weight: 900; letter-spacing: .1em; }
+.dialog-art:has(.dialog-art-image)::before { display: none; }
+.dialog-art-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
 .dialog-art .project-emoji { font-size: 5rem; }
 .final-art-sticker { position: absolute; z-index: 1; display: grid; width: 47px; aspect-ratio: 1; place-items: center; border: 2px solid var(--surface); border-radius: 15px 15px 15px 5px; background: var(--yellow); box-shadow: 0 4px 10px rgba(28, 41, 36, .12); font-size: 1.65rem; transform: rotate(-8deg); }
 .final-art-sticker.sticker-one { top: 39px; left: 24%; }
